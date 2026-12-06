@@ -136,7 +136,7 @@
 <body>
     <div class="container">
         <h1>Política de Privacidad</h1>
-        <p class="subtitle">Última actualización: 1 de enero de 2025 | Fecha de vigencia: 1 de enero de 2025 
+        <p class="subtitle">Última actualización: 6 de diciembre de 2026 | Fecha de vigencia: 6 de diciembre de 2026 
             <a href="privacy-policy-ko.html" class="btn">한국어</a>
             <a href="privacy-policy-en.html" class="btn">English</a></p>
         
@@ -150,15 +150,19 @@
         <h3>1.1 Tipos de Información Personal Recopilada</h3>
         <ul>
             <li><strong>Información de Ubicación</strong>: Ubicación en tiempo real basada en GPS (latitud, longitud, precisión, velocidad)</li>
-            <li><strong>Información de Identificación de Usuario</strong>: Identificador único del dispositivo (Device ID), token de notificaciones push</li>
+            <li><strong>Información de Voz</strong>: Voz captada por el micrófono al usar la función walkie-talkie (se usa solo para su retransmisión y no se almacena)</li>
+            <li><strong>Información de Identificación de Usuario</strong>: Identificador del dispositivo generado dentro de la aplicación (Device ID), token de notificaciones push</li>
             <li><strong>Información de Configuración del Usuario</strong>: Apodo, código de grupo (Topic)</li>
-            <li><strong>Información del Dispositivo</strong>: Hora de transmisión</li>
+            <li><strong>Información del Dispositivo</strong>: Hora de transmisión, nivel de batería</li>
         </ul>
+        
+        <p>La cámara se usa únicamente al escanear el código QR de un grupo, y las imágenes capturadas no se almacenan ni se transmiten.</p>
         
         <h3>1.2 Métodos de Recopilación</h3>
         <ul>
             <li>Entrada directa de los usuarios durante el uso de la aplicación</li>
             <li>Recopilación automática cuando se otorga permiso de ubicación</li>
+            <li>Recopilación al usar la función walkie-talkie después de otorgar el permiso de micrófono</li>
             <li>Recepción de mensajes a través de servicios de notificaciones push</li>
         </ul>
         
@@ -167,22 +171,29 @@
         <ul>
             <li><strong>Proporcionar Servicios de Compartición de Ubicación</strong>: Compartir ubicación en tiempo real con amigos que usan el mismo código de grupo (Topic)</li>
             <li><strong>Procesar Solicitudes/Respuestas de Ubicación</strong>: Respuesta automática a solicitudes de ubicación de amigos</li>
-            <li><strong>Mejora de la Calidad del Servicio</strong>: Análisis de errores de la aplicación y mejora del servicio</li>
+            <li><strong>Retransmisión de Walkie-Talkie (Voz)</strong>: Conversación por voz con amigos que usan el mismo código de grupo (Topic)</li>
         </ul>
         
         <h2>3. Período de Retención y Uso de Información Personal</h2>
         
         <h3>3.1 Información de Ubicación en Tiempo Real</h3>
         <ul>
-            <li><strong>Transmisión al Servidor</strong>: No se almacena por separado en el servidor; se usa solo para transmisión</li>
+            <li><strong>Servidor de Operación</strong>: La información de ubicación no se almacena en el servidor de operación de la Aplicación; solo pasa por él para retransmitir mensajes push</li>
+            <li><strong>Almacenamiento Temporal en Firebase</strong>: Para entregarla a los amigos del mismo grupo, la información de ubicación se almacena temporalmente en Google Firebase (Firestore) y se elimina automáticamente después de un máximo de 24 horas. Los datos de solicitud de ubicación se eliminan pocos minutos después de finalizar la solicitud. La eliminación automática puede retrasarse ligeramente según el procesamiento del sistema</li>
             <li><strong>Almacenamiento Local en el Dispositivo</strong>: Se almacena para mostrar la última ubicación conocida de los amigos. Se elimina automáticamente después de un máximo de 24 horas de almacenamiento en caché</li>
-            <li><strong>Sin Almacenamiento a Largo Plazo</strong>: La información de ubicación no se almacena en ninguna base de datos</li>
+            <li><strong>Sin Almacenamiento a Largo Plazo</strong>: La información de ubicación se elimina al vencer los períodos de retención anteriores y no se conserva a largo plazo</li>
         </ul>
         
         <h3>3.2 Información de Configuración del Usuario</h3>
         <ul>
             <li><strong>Almacenamiento en el Dispositivo</strong>: Se conserva hasta la eliminación de la aplicación</li>
-            <li><strong>Sin Almacenamiento en el Servidor</strong>: Los apodos y la información de ubicación se almacenan temporalmente solo con fines de visualización y no se guardan en ninguna base de datos separada</li>
+            <li><strong>Almacenamiento Temporal</strong>: Los apodos se almacenan temporalmente en Firebase junto con la información de ubicación para mostrarlos en las pantallas de los amigos, hasta un máximo de 24 horas, y luego se eliminan. No se conservan a largo plazo en ninguna base de datos separada</li>
+        </ul>
+        
+        <h3>3.3 Información de Walkie-Talkie (Voz)</h3>
+        <ul>
+            <li><strong>Datos de Voz</strong>: Se retransmiten únicamente a través del servidor de operación de la Aplicación y no se almacenan en el servidor</li>
+            <li><strong>Datos de Verificación de Destinatarios</strong>: Para identificar quién debe recibir el walkie-talkie, el servidor conserva el token push y la información del grupo; si no se actualizan durante 3 días, se excluyen de la lista</li>
         </ul>
         
         <h2>4. Provisión de Información Personal a Terceros</h2>
@@ -196,11 +207,19 @@
             <p><strong>Importante:</strong> Compartir un código de grupo (Topic) significa compartir su información de ubicación con todos los usuarios de ese grupo. Por favor, comparta códigos de grupo solo con personas de confianza.</p>
         </div>
         
+        <h3>4.1 Encargo de Procesamiento y Transferencia Internacional de Información Personal</h3>
+        <p>La Aplicación utiliza los siguientes servicios externos para prestar el servicio:</p>
+        <ul>
+            <li><strong>Google LLC (Firebase Firestore, Firebase Cloud Messaging)</strong>: Almacenamiento temporal de la información de ubicación y entrega de mensajes push. Datos transferidos: información de ubicación, apodo, identificador del dispositivo, token push, código de grupo / País: el país donde se encuentran los centros de datos de Google / Momento y método: se transmiten por una red cifrada durante el uso del servicio / Retención: hasta 24 horas según lo indicado en 3.1</li>
+            <li><strong>Servicios de mapas (Google Maps SDK, Naver Maps SDK)</strong>: Visualización de la pantalla del mapa</li>
+        </ul>
+        
         <h2>5. Procedimientos y Métodos de Destrucción de Información Personal</h2>
         
         <h3>5.1 Destrucción Automática</h3>
         <ul>
-            <li><strong>Datos de Ubicación del Servidor</strong>: No se almacenan por separado en el servidor (se usan solo para transmisión de mensajes)</li>
+            <li><strong>Datos de Ubicación en Firebase</strong>: Se eliminan automáticamente después de un máximo de 24 horas</li>
+            <li><strong>Servidor de Operación</strong>: La información de ubicación y la voz del walkie-talkie no se almacenan (se usan solo para retransmitir mensajes); los datos de verificación de destinatarios se excluyen de la lista tras 3 días</li>
             <li><strong>Caché Local</strong>: Se elimina automáticamente después de 24 horas</li>
         </ul>
         
@@ -224,6 +243,8 @@
         <ul>
             <li><strong>Detener Compartición de Ubicación</strong>: Desactivar 'Envío Automático de Ubicación' en la configuración de la aplicación</li>
             <li><strong>Revocar Permiso de Ubicación</strong>: Eliminar permiso en Configuración de iOS > Privacidad y Seguridad > Servicios de Ubicación</li>
+            <li><strong>Detener el Walkie-Talkie</strong>: Desactivar 'Walkie-talkie' en las preferencias de la aplicación, o eliminar el permiso en Configuración de iOS > Privacidad y Seguridad > Micrófono</li>
+            <li><strong>Revocar Permiso de Cámara</strong>: Eliminar permiso en Configuración de iOS > Privacidad y Seguridad > Cámara</li>
             <li><strong>Cambiar Código de Grupo</strong>: Salir automáticamente del grupo existente al cambiar el código de grupo en la configuración de la aplicación</li>
             <li><strong>Eliminar Aplicación</strong>: Toda la información del dispositivo se elimina inmediatamente al eliminar la aplicación</li>
         </ul>
@@ -246,7 +267,7 @@
         <h3>8.4 Momento de Provisión de Información de Ubicación</h3>
         <ul>
             <li>Cuando el usuario presiona el botón 'Verificar Ubicación'</li>
-            <li>Al recibir una solicitud de ubicación de un amigo con la configuración 'Envío Automático de Ubicación' activada</li>
+            <li>Al recibir una solicitud de ubicación de un amigo con la configuración 'Envío Automático de Ubicación' activada (la Aplicación responde incluso en segundo plano; si se desactiva el envío automático, no se recopila ni se transmite la ubicación)</li>
         </ul>
         
         <h2>9. Protección de Información Personal de Niños</h2>
@@ -254,11 +275,15 @@
         
         <h2>10. Cambios en la Política de Privacidad</h2>
         <p>Esta Política de Privacidad puede modificarse según cambios en las leyes relevantes o servicios. Los cambios se anunciarán con anticipación a través de avisos en la aplicación, y los cambios importantes se anunciarán con al menos 7 días de anticipación.</p>
+        <ul>
+            <li><strong>6 de diciembre de 2026</strong>: Se revisaron los datos recopilados, los períodos de retención, el encargo de procesamiento y la transferencia internacional por la incorporación de la función walkie-talkie (voz)</li>
+        </ul>
         
         <div class="contact">
             <h3>11. Información de Contacto</h3>
             <p>Si tiene alguna pregunta sobre el procesamiento de información personal, por favor contáctenos:</p>
             <ul>
+                <li><strong>Responsable de Protección de Datos</strong>: Operador de la aplicación</li>
                 <li><strong>Correo electrónico</strong>: musimain@naver.com</li>
                 <li><strong>Tiempo de respuesta</strong>: Dentro de 3 días hábiles</li>
             </ul>
