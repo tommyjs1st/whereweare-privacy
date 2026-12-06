@@ -136,7 +136,7 @@
 <body>
     <div class="container">
         <h1>Privacy Policy</h1>
-        <p class="subtitle">Last Updated: January 1, 2025 | Effective Date: January 1, 2025 
+        <p class="subtitle">Last Updated: December 6, 2026 | Effective Date: December 6, 2026 
             <a href="privacy-policy-ko.html" class="btn">한국어 버전</a></p>
         
         <div class="highlight">
@@ -149,15 +149,19 @@
         <h3>1.1 Types of Personal Information Collected</h3>
         <ul>
             <li><strong>Location Information</strong>: GPS-based real-time location (latitude, longitude, accuracy, speed)</li>
-            <li><strong>User Identification Information</strong>: Device unique identifier (Device ID), push notification token</li>
+            <li><strong>Voice Information</strong>: Voice captured by the microphone when using the walkie-talkie feature (used only for relay and not stored)</li>
+            <li><strong>User Identification Information</strong>: Device identifier generated within the app (Device ID), push notification token</li>
             <li><strong>User Settings Information</strong>: Nickname, group code (Topic)</li>
-            <li><strong>Device Information</strong>: Transmission time</li>
+            <li><strong>Device Information</strong>: Transmission time, battery level</li>
         </ul>
+        
+        <p>The camera is used only when scanning a group code QR code, and captured images are neither stored nor transmitted.</p>
         
         <h3>1.2 Methods of Collection</h3>
         <ul>
             <li>Direct input by users during app usage</li>
             <li>Automatic collection when location permission is granted</li>
+            <li>Collection when the walkie-talkie feature is used after microphone permission is granted</li>
             <li>Message reception through push notification services</li>
         </ul>
         
@@ -166,22 +170,29 @@
         <ul>
             <li><strong>Providing Location Sharing Services</strong>: Real-time location sharing with friends using the same group code (Topic)</li>
             <li><strong>Processing Location Requests/Responses</strong>: Automatic response to friends' location requests</li>
-            <li><strong>Service Quality Improvement</strong>: App error analysis and service improvement</li>
+            <li><strong>Walkie-Talkie (Voice) Relay</strong>: Voice conversation with friends using the same group code (Topic)</li>
         </ul>
         
         <h2>3. Retention and Use Period of Personal Information</h2>
         
         <h3>3.1 Real-time Location Information</h3>
         <ul>
-            <li><strong>Server Transmission</strong>: No separate storage on server; used only for transmission</li>
+            <li><strong>Operating Server</strong>: Location information is not stored on the App's operating server; it only passes through to relay push messages</li>
+            <li><strong>Firebase Temporary Storage</strong>: To deliver it to friends in the same group, location information is temporarily stored in Google Firebase (Firestore) and automatically deleted after a maximum of 24 hours. Location request data is deleted within a few minutes after the request ends. Automatic deletion may be slightly delayed depending on system processing</li>
             <li><strong>Local Device Storage</strong>: Stored to display friends' last known location. Automatically deleted after maximum 24 hours of cache storage</li>
-            <li><strong>No Long-term Storage</strong>: Location information is not stored in any database</li>
+            <li><strong>No Long-term Storage</strong>: Location information is deleted after the retention periods above and is not kept long-term</li>
         </ul>
         
         <h3>3.2 User Settings Information</h3>
         <ul>
             <li><strong>Device Storage</strong>: Retained until app deletion</li>
-            <li><strong>No Server Storage</strong>: Nicknames and location information are temporarily stored for display purposes only and not saved in any separate database</li>
+            <li><strong>Temporary Storage</strong>: Nicknames are temporarily stored in Firebase together with location information so they can be displayed on friends' screens, for up to 24 hours, then deleted. They are not kept long-term in any separate database</li>
+        </ul>
+        
+        <h3>3.3 Walkie-Talkie (Voice) Information</h3>
+        <ul>
+            <li><strong>Voice Data</strong>: Relayed only through the App's operating server and not stored on the server</li>
+            <li><strong>Recipient Verification Data</strong>: To identify who should receive walkie-talkie transmissions, the server keeps the push token and group information; entries not refreshed for 3 days are removed from the list</li>
         </ul>
         
         <h2>4. Provision of Personal Information to Third Parties</h2>
@@ -195,11 +206,19 @@
             <p><strong>Important:</strong> Sharing a group code (Topic) means sharing your location information with all users in that group. Please share group codes only with people you trust.</p>
         </div>
         
+        <h3>4.1 Entrusted Processing and Overseas Transfer of Personal Information</h3>
+        <p>The App uses the following external services to provide its service:</p>
+        <ul>
+            <li><strong>Google LLC (Firebase Firestore, Firebase Cloud Messaging)</strong>: Temporary storage of location information and delivery of push messages. Items transferred: location information, nickname, device identifier, push token, group code / Country: the country where Google's data centers are located / Time and method: transmitted over an encrypted network connection while using the service / Retention: up to 24 hours as described in 3.1</li>
+            <li><strong>Map providers (Google Maps SDK, Naver Maps SDK)</strong>: Displaying the map screen</li>
+        </ul>
+        
         <h2>5. Destruction Procedures and Methods of Personal Information</h2>
         
         <h3>5.1 Automatic Destruction</h3>
         <ul>
-            <li><strong>Server Location Data</strong>: No separate storage on server (used only for message transmission)</li>
+            <li><strong>Firebase Location Data</strong>: Automatically deleted after a maximum of 24 hours</li>
+            <li><strong>Operating Server</strong>: Location information and walkie-talkie voice are not stored (used only for message relay); recipient verification data is removed from the list after 3 days</li>
             <li><strong>Local Cache</strong>: Automatically deleted after 24 hours</li>
         </ul>
         
@@ -223,6 +242,8 @@
         <ul>
             <li><strong>Stop Location Sharing</strong>: Disable 'Auto-send Location' in app settings</li>
             <li><strong>Revoke Location Permission</strong>: Remove permission in iOS Settings > Privacy & Security > Location Services</li>
+            <li><strong>Stop Walkie-Talkie</strong>: Turn off 'Walkie-Talkie' in app preferences, or remove permission in iOS Settings > Privacy & Security > Microphone</li>
+            <li><strong>Revoke Camera Permission</strong>: Remove permission in iOS Settings > Privacy & Security > Camera</li>
             <li><strong>Change Group Code</strong>: Automatically leave existing group when changing group code in app settings</li>
             <li><strong>Delete App</strong>: All information on device is immediately deleted upon app deletion</li>
         </ul>
@@ -245,7 +266,7 @@
         <h3>8.4 Timing of Location Information Provision</h3>
         <ul>
             <li>When user presses the 'Check Location' button</li>
-            <li>When receiving a friend's location request with 'Auto-send Location' setting enabled</li>
+            <li>When receiving a friend's location request with 'Auto-send Location' setting enabled (the App responds even in the background; if auto-send is turned off, location is not collected or transmitted)</li>
         </ul>
         
         <h2>9. Protection of Children's Personal Information</h2>
@@ -253,11 +274,15 @@
         
         <h2>10. Changes to Privacy Policy</h2>
         <p>This Privacy Policy may be modified according to changes in relevant laws or services. Changes will be announced in advance through in-app notices, and important changes will be announced at least 7 days in advance.</p>
+        <ul>
+            <li><strong>December 6, 2026</strong>: Revised collection items, retention periods, entrusted processing and overseas transfer to reflect the added walkie-talkie (voice) feature</li>
+        </ul>
         
         <div class="contact">
             <h3>11. Contact Information</h3>
             <p>If you have any questions regarding personal information processing, please contact us:</p>
             <ul>
+                <li><strong>Privacy Officer</strong>: App operator</li>
                 <li><strong>Email</strong>: musimain@naver.com</li>
                 <li><strong>Response Time</strong>: Within 3 business days</li>
             </ul>
